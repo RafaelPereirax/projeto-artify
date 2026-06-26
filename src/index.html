@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Artify | Crie Arte com IA</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo">Artify<span>AI</span></div>
+        <nav class="nav-links">
+            <a href="#home">HOME</a>
+            <a href="#recursos">RECURSOS</a>
+            <a href="#precos">PREÇOS</a>
+            <a href="#contato">CONTATO</a>
+        </nav>
+        <div class="nav-buttons">
+            <a href="#" class="btn-login">LOGIN</a>
+            <a href="#" class="btn-signup">COMEÇAR GRÁTIS</a>
+        </div>
+    </header>
+
+    <section id="home" class="hero">
+        <span class="badge">NOVA ENGINE V4.0 LIGADA</span>
+        <h1>Sua imaginação acaba de ganhar<br>uma tela infinita</h1>
+        <p>Gere imagens fotorrealistas, ilustrações e artes conceituais em segundos usando apenas palavras. O poder da Inteligência Artificial nas suas mãos.</p>
+        <div class="hero-buttons">
+            <button class="btn-primary">GERAR IMAGEM</button>
+            <button class="btn-secondary">VER GALERIA</button>
+        </div>
+    </section>
+
+    <section id="precos" class="pricing">
+        <div class="section-title">
+            <span>PLANOS E ASSINATURAS</span>
+            <h2>Escolha seu Pacote Criativo</h2>
+        </div>
+        <div class="pricing-cards">
+            <div class="card">
+                <h3>Amador</h3>
+                <p class="desc">Acesso básico para testar prompts.</p>
+                <h2>Grátis</h2>
+                <button class="btn-outline">COMEÇAR AGORA</button>
+                <ul>
+                    <li>✓ 50 gerações por dia</li>
+                    <li>✓ Resolução 1080p</li>
+                    <li>✓ Marca d'água nas imagens</li>
+                </ul>
+            </div>
+            <div class="card featured">
+                <div class="featured-badge">MAIS POPULAR</div>
+                <h3>Pro Creator</h3>
+                <p class="desc">Para artistas e designers frequentes.</p>
+                <h2>R$ 39,90<span>/mês</span></h2>
+                <button class="btn-primary">ASSINAR PRO</button>
+                <ul>
+                    <li>✓ Gerações ilimitadas</li>
+                    <li>✓ Resolução 4K sem compressão</li>
+                    <li>✓ Uso comercial liberado</li>
+                    <li>✓ Acesso prioritário aos servidores</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>Studio</h3>
+                <p class="desc">Ferramentas avançadas para agências.</p>
+                <h2>R$ 89,90<span>/mês</span></h2>
+                <button class="btn-outline">VER RECURSOS</button>
+                <ul>
+                    <li>✓ Tudo do plano Pro</li>
+                    <li>✓ API para integração</li>
+                    <li>✓ Treinamento de modelos próprios</li>
+                    <li>✓ Suporte dedicado 24/7</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="contato" class="contact">
+        <div class="section-title">
+            <span>SUPORTE AO USUÁRIO</span>
+            <h2>Fale com nossa equipe</h2>
+            <p>Teve problemas com um prompt ou quer sugerir um novo estilo de arte?</p>
+        </div>
+        
+        <form id="form-contato" class="contact-form" onsubmit="enviarEmail(event)">
+            <input type="email" id="email" placeholder="Seu e-mail cadastrado" required>
+            <textarea id="mensagem" placeholder="Qual o problema? Ex: As imagens geradas estão com baixa resolução..." rows="5" required></textarea>
+            <button type="submit" id="btn-enviar" class="btn-primary">ENVIAR TICKET</button>
+        </form>
+        <div id="mensagem-status"></div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-logo">
+            <h2>Artify<span>AI</span></h2>
+            <div class="socials">
+                <a href="#">DISCORD</a>
+                <a href="#">TWITTER</a>
+                <a href="#">INSTAGRAM</a>
+            </div>
+        </div>
+        <div class="footer-links">
+            <div class="link-group">
+                <h4>Produto</h4>
+                <a href="#">Galeria</a>
+                <a href="#">Planos</a>
+                <a href="#">API Docs</a>
+            </div>
+            <div class="link-group">
+                <h4>Empresa</h4>
+                <a href="#">Sobre nós</a>
+                <a href="#">Carreiras</a>
+                <a href="#">Blog</a>
+            </div>
+            <div class="link-group">
+                <h4>Suporte</h4>
+                <a href="#">Ajuda</a>
+                <a href="#">Status do Servidor</a>
+                <a href="#">Fórum</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        async function enviarEmail(event) {
+            event.preventDefault();
+            const email = document.getElementById('email').value;
+            const mensagem = document.getElementById('mensagem').value;
+            const btn = document.getElementById('btn-enviar');
+            const statusDiv = document.getElementById('mensagem-status');
+
+            btn.innerText = "Enviando...";
+            
+            try {
+                
+                const response = await fetch('/.netlify/functions/enviar-email', {
+                    method: 'POST',
+                    body: JSON.stringify({ email: email, mensagem: mensagem })
+                });
+
+                if(response.ok) {
+                    statusDiv.innerHTML = "<p style='color: #a855f7; margin-top: 10px;'>Ticket enviado com sucesso!</p>";
+                    document.getElementById('form-contato').reset();
+                } else {
+                    statusDiv.innerHTML = "<p style='color: red; margin-top: 10px;'>Erro ao enviar. Tente novamente.</p>";
+                }
+            } catch (error) {
+                statusDiv.innerHTML = "<p style='color: red; margin-top: 10px;'>Erro de conexão.</p>";
+            } finally {
+                btn.innerText = "ENVIAR TICKET";
+            }
+        }
+    </script>
+</body>
+</html>
